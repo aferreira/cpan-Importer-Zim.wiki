@@ -1,0 +1,46 @@
+
+=encoding utf8
+
+=head1 SYNOPSIS
+
+    use Importer::Zim 'Scalar::Util' => 'blessed';
+    use Importer::Zim 'Scalar::Util' => 'blessed' => { -as => 'typeof' };
+
+    use Importer::Zim 'Mango::BSON' => ':bson';
+
+    use Importer::Zim 'Foo' => { -version => '3.0' } => 'foo';
+
+    use Importer::Zim 'SpaceTime::Machine' => 'robot', 'rubber_pig';
+
+=head1 DESCRIPTION
+
+This pragma imports subroutines from other modules in a clean way.
+"Clean imports" here mean that the import symbols are available
+only at some scope.
+
+L<Importer::Zim> relies on pluggable backends which give a precise
+meaning to "available at some scope". For example,
+L<Importer::Zim::Lexical> creates lexical subs that go away
+as soon the lexical scope ends.
+
+By default, L<Importer::Zim> looks at package variables
+C<@EXPORT>, C<@EXPORT_OK> and C<%EXPORT_TAGS> to decide
+what are exportable subroutines. It tries its best to implement
+a behavior akin to L<Exporter> without the corresponding package polution.
+
+=head1 METHODS
+
+=head2 import
+
+    Importer::Zim->import($class => @imports);
+    Importer::Zim->import($class => \%opts => @imports);
+
+=head1 SEE ALSO
+
+L<zim>
+
+L<Importer> and L<Lexical::Importer>
+
+L<lexically>
+
+=cut
